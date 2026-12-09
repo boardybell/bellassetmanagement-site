@@ -23,7 +23,7 @@ export const company = {
 // and the real estate and capital assets. No property addresses, types, or sizes are given because
 // none have been supplied.
 export const holdingsIntro =
-  "Bell Asset Management's holdings include Bond Bell & Co LLC, an operating business, as well as real estate and capital assets.";
+  "Bell Asset Management's holdings include Bond Bell & Co LLC, an operating business; Bond\u2019s Dividends, Stocks and Margin LLC, a holding company; the Edenhouse Trust; and real estate and capital assets.";
 
 export interface Practice { name: string; body: string; href: string; linkLabel: string }
 export interface Holding {
@@ -51,6 +51,20 @@ export const holdings: Holding[] = [
       href: 'https://bellfamilyoffice.com',
       linkLabel: 'bellfamilyoffice.com',
     },
+  },
+  {
+    // Added at Bond's request 2026-12-09, with a deliberately cheeky note (his words: "make some cheeky explanation").
+    id: 'bdsm',
+    category: 'Holding company',
+    name: 'Bond\u2019s Dividends, Stocks and Margin LLC',
+    body: 'Bond\u2019s Dividends, Stocks and Margin LLC is a holding company. It holds things, which is the whole of the job description. The name describes the contents with unusual candour; the initials were noticed only after the paperwork had been filed, and have been left exactly as they are. Questions about the initials are accepted by mail and answered with a straight face.',
+  },
+  {
+    // Added at Bond's request 2026-12-09 ("a little appropriate blurb"): kept sober; no terms, beneficiaries or assets are stated.
+    id: 'edenhouse',
+    category: 'Trust',
+    name: 'The Edenhouse Trust',
+    body: 'The Edenhouse Trust is among the holdings of Bell Asset Management. It is held for the long term and administered privately, and its terms are not published.',
   },
   {
     id: 'assets',
@@ -89,6 +103,17 @@ export const people: Person[] = [
       { text: 'She also leads client service at Bond Bell & Co LLC, where her work includes coordination with attorneys, accountants, and insurance agents.', entity: 'bbco' },
     ],
     portraitAlt: 'Portrait of Shirley Lau Scott',
+  },
+  {
+    // Stella (Bond 2026-12-09): added as staff; bio adapted from bondbellandco.com/about/.
+    id: 'stella',
+    name: 'Stella',
+    title: 'Chief of Market Surveillance & Security',
+    bio: [
+      { text: 'An English cream miniature dachshund, Stella monitors market conditions from her customary seat on Bond\u2019s lap. She takes a measured view of market volatility and a considerably less measured view of the delivery man.' },
+      { text: 'By her own accounting, she has saved everyone at Bell Asset Management from certain death on both fronts. We see little to be gained by disputing her figures.' },
+    ],
+    portraitAlt: 'Engraved portrait of Stella, an English cream miniature dachshund',
   },
 ];
 

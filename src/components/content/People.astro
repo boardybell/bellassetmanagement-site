@@ -4,11 +4,12 @@
 import { Image } from 'astro:assets';
 import bond from '../../assets/img/portrait.jpg';
 import shirley from '../../assets/img/portrait-shirley.jpg';
+import stella from '../../assets/img/portrait-stella.jpg';
 import { people } from '../../content/site';
 interface Props { level?: 2 | 3 | 4; portraitWidth?: number; reveal?: boolean }
 const { level = 3, portraitWidth = 360, reveal = true } = Astro.props;
 const H = `h${level}`;
-const portraits = { bond, shirley } as const;
+const portraits = { bond, shirley, stella } as const;
 ---
 {people.map((p) => (
   <>

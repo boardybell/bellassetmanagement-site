@@ -77,3 +77,8 @@
   .i11 .bays>*+*{border-left:0;border-top:1px solid var(--rule);margin-top:2rem;padding-top:2rem}
 }
 @media (prefers-reduced-motion:reduce){.i11 .nav{transition:none!important}}
+/* Holdings as a 2x2 ledger (four holdings, 2026-12-09) */
+@media (min-width:768px){
+  .i11 #holdings .bays>*:nth-child(odd){border-left:0}
+  .i11 #holdings .bays>*:nth-child(n+3){border-top:1px solid var(--rule);margin-top:2.5rem;padding-top:2.5rem}
+}
