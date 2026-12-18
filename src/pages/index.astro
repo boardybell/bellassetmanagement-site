@@ -1,6 +1,7 @@
 ---
-// Production home page: the Portico design (formerly iteration 11). The other designs are kept in
-// archive/iterations/ and at the git tag gallery-final.
+// Production home page: the Portico design (formerly iteration 11), with the Jackson live light on the hero
+// (public/scripts/live-light.js). The other designs are kept in archive/iterations/ and at the git tag gallery-final.
+// Walk back: git revert the commit that added the live light (tag pre-live-graphics-2026-12-17 marks the state before).
 import Base from '../layouts/Base.astro';
 import Wordmark from '../components/Wordmark.astro';
 import Photo from '../components/Photo.astro';
@@ -13,12 +14,13 @@ import hero from '../assets/img/hero-11-portico.jpg';
 import capital from '../assets/img/plate-11-capital.jpg';
 import entry from '../assets/img/plate-11-entry.jpg';
 import { company } from '../content/site';
-import { isProduction } from '../lib/url';
+import { isProduction, url } from '../lib/url';
 import '../styles/portico.css';
 ---
 <Base title={company.name} noindex={!isProduction} class="i11" themeColor="#0D1626">
-  <header class="hero" data-ground="dark">
+  <header class="hero" data-ground="dark" data-live-light>
     <Photo src={hero} alt="" priority class="hero-img" />
+    <canvas class="live-canvas" aria-hidden="true"></canvas>
     <div class="bar">
       <h1><Wordmark tone="cream" width={300} /></h1>
       <Menu panel="i11-nav" class="menu-btn" />
@@ -30,6 +32,7 @@ import '../styles/portico.css';
     <div class="hero-copy">
       <p class="thesis" data-reveal>{company.headline}</p>
     </div>
+    <p class="live-caption"><span>Jackson, <time></time>.</span> <span data-sky-description></span></p>
   </header>
   <main id="main" class="wrap">
     <section id="company" aria-labelledby="h-company">
@@ -67,4 +70,137 @@ import '../styles/portico.css';
       <Legal class="legal" />
     </div>
   </footer>
+  <script is:inline src={url('/scripts/live-light.js')} type="module"></script>
 </Base>
+
+<style is:global>
+  .live-canvas,
+  .live-caption {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .i11 .hero[data-lit] {
+      --live-glass: rgb(13 22 38 / 86%);
+      --live-rim: rgb(231 196 130 / 34%);
+      min-height: max(36rem, 100svh);
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .i11 .hero[data-lit] .live-canvas {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .i11 .hero[data-lit]::after {
+      background: linear-gradient(180deg, rgb(13 22 38 / 40%), transparent 27%),
+        linear-gradient(0deg, rgb(13 22 38 / 47%), transparent 38%);
+    }
+
+    .i11 .hero[data-lit] .bar {
+      grid-column: 1 / -1;
+    }
+
+    .i11 .hero[data-lit] .bar h1,
+    .i11 .hero[data-lit] .nav ul,
+    .i11 .hero[data-lit] .menu-btn,
+    .i11 .hero[data-lit] .thesis,
+    .i11 .hero[data-lit] .live-caption {
+      background: var(--live-glass);
+      border: 1px solid var(--live-rim);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .i11 .hero[data-lit] .bar h1 {
+      width: max-content;
+      padding: .45rem .65rem;
+    }
+
+    .i11 .hero[data-lit] .nav ul {
+      gap: clamp(.75rem, 2vw, 2rem);
+      padding-inline: .85rem;
+    }
+
+    .i11 .hero[data-lit] .nav a {
+      display: block;
+      color: var(--cream);
+    }
+
+    .i11 .hero[data-lit] .nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: .3em;
+    }
+
+    .i11 .hero[data-lit] .hero-copy {
+      padding-bottom: clamp(1.5rem, 5vh, 3.5rem);
+    }
+
+    .i11 .hero[data-lit] .thesis {
+      width: fit-content;
+      max-width: min(22ch, 100%);
+      padding: .65em .7em;
+    }
+
+    .i11 .hero[data-lit] .live-caption {
+      display: block;
+      align-self: end;
+      justify-self: end;
+      max-width: min(27rem, 34vw);
+      margin: 0 var(--gutter) clamp(1.5rem, 5vh, 3.5rem) 0;
+      padding: .7rem .9rem;
+      color: var(--cream);
+      font-family: var(--font-label);
+      font-size: .8125rem;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: .055em;
+    }
+
+    .live-caption time {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    .i11 .hero[data-lit] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .i11 .hero[data-lit] .bar {
+      gap: .5rem;
+    }
+
+    .i11 .hero[data-lit] .bar h1 img {
+      width: min(200px, 49vw);
+    }
+
+    .i11 .hero[data-lit] .hero-copy {
+      padding-bottom: .75rem;
+    }
+
+    .i11 .hero[data-lit] .thesis {
+      font-size: clamp(1.625rem, 6vw, 2rem);
+    }
+
+    .i11 .hero[data-lit] .nav ul {
+      padding-inline: 0;
+      border: 0;
+      background: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .i11 .hero[data-lit] .live-caption {
+      max-width: calc(100% - 2 * var(--gutter));
+      margin-bottom: 1.5rem;
+    }
+  }
+</style>
