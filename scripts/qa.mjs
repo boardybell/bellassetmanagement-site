@@ -182,9 +182,7 @@ for (const p of pages) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   const consoleMsgs = [];
-  // Headless Chromium's software GPU logs 'GL Driver Message ... GPU stall due to ReadPixels' when the
-  // harness screenshots a WebGL canvas (the live-light hero). That is the harness, not the page.
-  page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !m.text().includes('GL Driver Message')) consoleMsgs.push(`${m.type()}: ${m.text()}`); });
+  page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) consoleMsgs.push(`${m.type()}: ${m.text()}`); });
   page.on('pageerror', (e) => consoleMsgs.push(`pageerror: ${e.message}`));
   page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/404.html') && !name.endsWith('404.html')) consoleMsgs.push(`${r.status()} ${r.url()}`); });
   await page.addInitScript(() => {
